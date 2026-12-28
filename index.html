@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maneesha Thathsarani</title>
-<meta name="claude:search" content="One-page developer portfolio for Maneesha Thathsarani. Shows three software projects with screenshots, the skills used in each and links to the code. The top of the page has a profile photo and a small working ticket pool where visitors release and buy tickets. Green on black, with a starfield that streams as you scroll and words that appear section by section.">
+<meta name="claude:search" content="One-page developer portfolio for Maneesha Thathsarani. Shows three software projects with screenshots, the skills used in each and links to the code. The top of the page has a profile photo and a small working ticket pool where visitors release and buy tickets. Green on black, with a light starfield that moves gently as you scroll and words that appear section by section.">
 <meta name="description" content="Maneesha Thathsarani, full-stack developer in Sri Lanka. Java, Spring Boot, React and Next.js projects.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
@@ -189,7 +189,7 @@ figure.wait,dl div.wait{opacity:0;transform:translateY(36px)}
   $('buy').onclick = buy;
 }
 
-// Stars: drift slowly, stream past while the page scrolls
+// Stars: drift slowly, move gently while the page scrolls
 {
   const c = document.getElementById('stars'), g = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -198,22 +198,22 @@ figure.wait,dl div.wait{opacity:0;transform:translateY(36px)}
     g.clearRect(0, 0, W, H);
     g.lineCap = 'round';
     for (const s of stars) {
-      const move = still.matches ? 0 : speed * s.z + .12 * s.z;
+      const move = still.matches ? 0 : speed * s.z * .3 + .12 * s.z;
       s.y -= move;
       if (s.y < -60) { s.y += H + 120; s.x = Math.random() * W; }
       if (s.y > H + 60) { s.y -= H + 120; s.x = Math.random() * W; }
       g.strokeStyle = s.green ? '#2ee86b' : '#eafff1';
-      g.globalAlpha = .45 + s.z * .5;
-      g.lineWidth = 1.2 + s.z * 2.4;
+      g.globalAlpha = .3 + s.z * .45;
+      g.lineWidth = 1 + s.z * 1.8;
       g.beginPath();
       g.moveTo(s.x, s.y);
-      g.lineTo(s.x, s.y + Math.max(-90, Math.min(90, move * 4)) + .01);
+      g.lineTo(s.x, s.y + Math.max(-14, Math.min(14, move * 2)) + .01);
       g.stroke();
     }
   };
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
-    if (w !== W) stars = Array.from({length: Math.min(190, 70 + w / 9)}, () =>
+    if (w !== W) stars = Array.from({length: Math.min(75, 25 + w / 26)}, () =>
       ({x: Math.random() * w, y: Math.random() * h, z: .15 + Math.random() ** 2 * .85, green: Math.random() < .45}));
     W = w; H = h; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
     paint();
